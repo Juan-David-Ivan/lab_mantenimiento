@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_incidencia,lab_mantenimiento.incidencia,model_lab_mantenimiento_incidencia,base.group_user,1,1,1,1
+access_tecnico,lab_mantenimiento.tecnico,model_lab_mantenimiento_tecnico,base.group_user,1,1,1,1
+

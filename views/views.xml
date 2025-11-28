@@ -1,0 +1,168 @@
+<odoo>
+  <data>
+    <!--========================-->
+    <!--Vistas incidencia-->
+    <!--========================-->
+    <record id="view_lab_mantenimiento_list" model="ir.ui.view">
+      <field name="name">lab_mantenimiento.incidencia.list</field>
+      <field name="model">lab_mantenimiento.incidencia</field>
+      <field name="arch" type="xml">
+        <list string="Incidencias">
+          <field name="nombreIncidencia" />
+        </list>
+      </field>
+    </record>
+
+    <record id="view_incidencia_form" model="ir.ui.view">
+      <field name="name">lab_mantenimiento.incidencia.form</field>
+      <field name="model">lab_mantenimiento.incidencia</field>
+      <field name="arch" type="xml">
+        <form string="Incidencia">
+          <header>
+            <!--BOTON PARA PDF-->
+            <button name="%(action_report_incidencia)d"
+            string="Incidencias"
+            type="action"
+            class="oe_highlight"
+            icon="fa-print"/>
+          </header>
+          <sheet>
+            <group>
+              <field name="nombreIncidencia" />
+              <field name="estadoIncidencia" widget="radio"/>
+              <field name="tipoIncidencia" widget="radio"/>
+            </group>
+            <notebook>
+              <page string="Tecnico">
+                <field name="tecnico_id" />
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+    <!--========================-->
+    <!--Accionesy menús-->
+    <!--========================-->
+
+    <!--========================-->
+    <!--Vistas empleados-->
+    <!--========================-->
+    <record id="view_tecnico_list" model="ir.ui.view">
+      <field name="name">lab_mantenimiento.tecnico.list</field>
+      <field name="model">lab_mantenimiento.tecnico</field>
+      <field name="arch" type="xml">
+        <list string="Tecnicos">
+          <!--Columnas-->
+          <field name="nombreTecnico" />
+          <field name="tipoTecnico" />
+        </list>
+      </field>
+    </record>
+
+    <record id="view_tecnico_form" model="ir.ui.view">
+      <field name="name">lab_mantenimiento.tecnico.form</field>
+      <field name="model">lab_mantenimiento.tecnico</field>
+      <field name="arch" type="xml">
+        <form string="Tecnico">
+          <sheet>
+            <group>
+              <!--Campos para crear un tecnico-->
+              <field name="nombreTecnico" />
+              <field name="tipoTecnico" widget="radio"/>
+            </group>
+
+            <notebook>
+              <page string="Incidencia">
+                <field name="incidencias_ids" />
+              </page>
+            </notebook>
+
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!--========================-->
+    <!-- Acciones -->
+    <!--========================-->
+
+    <record model="ir.actions.act_window" id="action_incidencia">
+      <field name="name">Incidencias</field>
+      <field name="res_model">lab_mantenimiento.incidencia</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_tecnico">
+      <field name="name">Tecnicos</field>
+      <field name="res_model">lab_mantenimiento.tecnico</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <!--========================-->
+    <!-- Menús -->
+    <!--========================-->
+
+    <menuitem id="menu_lab_mantenimiento_root" name="Mantenimiento"/>
+
+    <menuitem id="menu_lab_mantenimiento_incidencia" name="Incidencias" parent="menu_lab_mantenimiento_root" action="action_incidencia"/>
+    <menuitem id="menu_lab_mantenimiento_tecnico" name="Tecnicos" parent="menu_lab_mantenimiento_root" action="action_tecnico"/>
+
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="lab_mantenimiento.list">
+      <field name="name">lab_mantenimiento list</field>
+      <field name="model">lab_mantenimiento.lab_mantenimiento</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="lab_mantenimiento.action_window">
+      <field name="name">lab_mantenimiento window</field>
+      <field name="res_model">lab_mantenimiento.lab_mantenimiento</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="lab_mantenimiento.action_server">
+      <field name="name">lab_mantenimiento server</field>
+      <field name="model_id" ref="model_lab_mantenimiento_lab_mantenimiento"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="lab_mantenimiento" id="lab_mantenimiento.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="lab_mantenimiento.menu_1" parent="lab_mantenimiento.menu_root"/>
+    <menuitem name="Menu 2" id="lab_mantenimiento.menu_2" parent="lab_mantenimiento.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="lab_mantenimiento.menu_1_list" parent="lab_mantenimiento.menu_1"
+              action="lab_mantenimiento.action_window"/>
+    <menuitem name="Server to list" id="lab_mantenimiento" parent="lab_mantenimiento.menu_2"
+              action="lab_mantenimiento.action_server"/>
+-->
+  </data>
+</odoo>

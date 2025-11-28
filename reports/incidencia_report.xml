@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_incidencia" model="ir.actions.report">
+        <field name="name">Informe de la Incidencia</field>
+        <field name="model">lab_mantenimiento.incidencia</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lab_mantenimiento.report_incidencia</field>
+        <field name="binding_model_id" ref="lab_mantenimiento.model_lab_mantenimiento_incidencia"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_incidencia">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="incidencia">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Informe de <t t-esc="incidencia.display_name"/></h2>
+
+                        <table class="table table-sm table-bordered" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th>Nombre de la incidencia</th>
+                                    <th>Estado incidencia</th>
+                                    <th>Tipo incidencia</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><t t-esc="incidencia.nombreIncidencia"/></td>
+                                    <td><t t-esc="incidencia.estadoIncidencia"/></td>
+                                    <td>
+                                        <t t-esc="incidencia.tipoIncidencia"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
